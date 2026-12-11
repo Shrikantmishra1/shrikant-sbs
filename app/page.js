@@ -4,6 +4,7 @@ import { CATS } from '@/lib/cats';
 import { slugify } from '@/lib/slug';
 import Logo from '@/components/Logo';
 export const dynamic = 'force-dynamic';
+export const metadata = { alternates: { canonical: '/' } };
 export default async function Home({ searchParams }) {
   const sq = searchParams.q || '', q = `%${sq}%`, cat = searchParams.cat || '';
   const rows = await sql`select * from listings where status='approved' and (name ilike ${q} or description ilike ${q} or city ilike ${q}) and category ilike ${cat || '%'} order by id desc`;
